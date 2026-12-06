@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "主視窗可以收後端事件、呼叫 api 指令",
+  "windows": ["main"],
+  "permissions": ["core:default", "notification:default"]
+}

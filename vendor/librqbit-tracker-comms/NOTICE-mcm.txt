@@ -1,0 +1,7 @@
+librqbit-tracker-comms 9.1.0
+Source: https://github.com/ikatson/rqbit (crates.io package librqbit-tracker-comms 9.1.0)
+License: Apache-2.0 (see https://www.apache.org/licenses/LICENSE-2.0)
+
+Modified by mcm: src/tracker_comms_udp.rs, UdpTrackerClient::new falls back to an IPv4 socket
+when the host cannot create an IPv6 socket (IPv6 disabled), instead of failing the whole BT session.
+Everything else is unchanged.

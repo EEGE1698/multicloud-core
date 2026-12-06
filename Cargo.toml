@@ -1,0 +1,28 @@
+[package]
+name = "sync-core"
+version = "0.3.0"
+edition = "2021"
+description = "多雲工具核心邏輯骨架：三方比較、樞紐移出協定、保留期、限速時段表、檔名與碰撞檢查、大量變動保險絲、雲端消失的二次確認。純 std，無外部相依。"
+
+# 刻意不加任何相依：保證離線可 build／test。
+# 真正產品會加 tokio、rusqlite 等；這裡只驗證邏輯與「不丟資料」的不變式。
+[dependencies]
+
+[profile.test]
+opt-level = 1
+
+[profile.release]
+# 同步工具不吃 CPU，吃的是磁碟與網路；小一點的執行檔比極限速度重要。
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+
+# 這個資料夾同時是 workspace 的根：`cargo test`（在根目錄）仍然只測 sync-core（零相依、離線可跑）；
+# 命令列程式在 mcm/，用 `cargo build --release -p mcm` 編，`cargo test --workspace` 連它一起測。
+[workspace]
+members = ["mcm", "mcm-app", "mcm-gui"]
+
+# BT：沒有 IPv6 的電腦改用 IPv4（見 vendor/librqbit-tracker-comms/NOTICE-mcm.txt）。
+[patch.crates-io]
+librqbit-tracker-comms = { path = "vendor/librqbit-tracker-comms" }

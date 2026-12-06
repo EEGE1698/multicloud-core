@@ -1,0 +1,46 @@
+[package]
+name = "mcm-app"
+version = "0.5.0"
+edition = "2021"
+description = "mcm 的應用層：檔案管理、傳輸佇列、同步配對。視窗版（Tauri）與測試用的 HTTP 橋共用同一套。"
+publish = false
+
+[lib]
+name = "mcm_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mcm-devserver"
+path = "src/bin/devserver.rs"
+required-features = ["devserver"]
+
+[features]
+# 測試介面用：把同一套指令開在 127.0.0.1 的 HTTP 上，讓瀏覽器（Playwright）直接操作。
+devserver = ["dep:tiny_http"]
+
+[dependencies]
+mcm = { path = "../mcm" }
+sync-core = { path = ".." }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+md-5 = "0.10"
+dirs = "6"
+sysinfo = { version = "0.40", default-features = false, features = ["disk"] }
+tiny_http = { version = "0.12", optional = true }
+ureq = { version = "2", features = ["json", "cookies"] }
+url = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+sha2 = "0.10"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+notify = "8"
+# BT（磁力、種子）：內建，不用另外裝程式。
+librqbit = { version = "9", default-features = false, features = ["rust-tls"] }
+tokio = { version = "1", features = ["rt-multi-thread", "time", "macros"] }
+rusqlite = { version = "0.41.1", features = ["bundled"] }
+tempfile = "3"
+
+[dev-dependencies]
+tempfile = "3"
+tiny_http = "0.12"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+sha2 = "0.10"
