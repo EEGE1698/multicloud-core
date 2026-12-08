@@ -81,7 +81,7 @@ TeraBox 沒有 rclone 後端、沒有 OAuth 碼，走純網頁登入：
 
 ## Bug 修復（2026-12-04，第一次真實帳號測試後）
 
-第一次真實帳號測試（2026-12-04 10:11–10:19 CST，帳號 user@example.com）
+第一次真實帳號測試（2026-12-04 10:11–10:19 CST，帳號 <你的 Google 帳號>）
 程式碼路徑是通的（rclone 印授權網址 → launcher 被呼叫），但抓到兩個 bug；
 當時無頭 VM 沒有瀏覽器，走不通、未完成登入、未產生 token、未寫入設定。
 
@@ -166,13 +166,13 @@ VM 置換會洗掉 `/opt`、dpkg 紀錄、系統安裝；以下全部可重跑�
 - 重建 `mcm-devserver`（修復版二進位），`/tmp` 隔離
   （`--config /tmp/popup-retest/config --state /tmp/popup-retest/state`），
   `DISPLAY=:99`，`account_add`（`name=test-gdrive`、`service=gdrive`、
-  `values.email_hint=user@example.com`），rclone v1.76.0。
+  `values.email_hint=<你的 Google 帳號>`），rclone v1.76.0。
 - **結果：流程一路通到 Google 登入頁**——rclone 印出 loopback 授權網址 →
   `extract_loopback_url` 只接受 `/auth` 網址（Redirect URL 提示行被拒，
   Chrome 只開了一個新分頁，沒有格式錯誤的網址被開）→ launcher 回 `Ok`
   （沒有出現「自動彈窗失敗」退回訊息）→ Chrome 分頁顯示
   `accounts.google.com/v3/signin/identifier?...`「Sign in to continue to
-  rclone」→ 工作訊息「請用 user@example.com 登入 Google 並按『允許』，
+  rclone」→ 工作訊息「請用 <你的 Google 帳號> 登入 Google 並按『允許』，
   完成兩步驟驗證後回到這裡。」。截圖見 `/tmp/retest-shot1.png`（暫存）。
 - **流程停在這裡**：等用戶在 Chrome 視窗輸入帳號密碼、做兩步驟驗證、按
   「允許」，Google 才會把授權碼 redirect 回 rclone 的 loopback、rclone 才
