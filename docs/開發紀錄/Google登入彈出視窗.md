@@ -1,11 +1,4 @@
-# Google 登入瀏覽器彈出接口（multicloud-core 工作副本）
-
-> 工作副本位置：`~/workspace/multicloud-google-popup/`（從
-> `~/workspace/multicloud-review/multicloud-core/` 複製而來，排除 5.1 GB 的
-> `target/`；原始檔與 bug 報告完全沒動。原始檔在
-> `~/workspace/user/files/multicloud-core-v0.5.tar.gz`。）
->
-> 用詞：操作是「複製」，不是「搬移」。
+# Google 登入瀏覽器彈出接口
 
 ## 要解決的問題
 
